@@ -9,7 +9,7 @@
 <body>
     <button id="btn-noturno" onclick="toggleDarkMode()">🌙</button> 
 
-    <h1>Calculadora para Média (Disciplina curso)</h1> 
+    <h1>Calculadora para Média de notas</h1> 
     
     <div class="container-texto">
         <div class="texto">
@@ -46,11 +46,12 @@
     </div>
 
     <button onclick="calcular()">Calcular</button>
-    <button class="btn-limpar" onclick="limpar()">Limpar 🔄</button>
     
     <div class="container-resultado">
         <h2 id="resultado"></h2>
     </div>  
+
+    <button id="btn-limpar" onclick="limpar()" style="display: none">Limpar</button> 
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script> 
 

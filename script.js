@@ -40,6 +40,7 @@ function calcular() {
     // VERIFICA SE TODOS OS CAMPOS DE NOTA FORAM PREENCHIDOS
     if (nota1 === "" || nota2 === "" || nota3 === "" || nota4 === "" || nota5 === "") {
         resultado.innerHTML = "Por favor, preencha todas as notas antes de calcular ❌";
+        document.getElementById('btn-limpar').style.display = "inline-block";
         estiloErro();
         return;
     }
@@ -52,12 +53,14 @@ function calcular() {
     //VERIFICA SE SÃO NÚMEROS
     if (isNaN(n1) || isNaN(n2) || isNaN(n3) || isNaN(n4) || isNaN(n5)) {
         resultado.innerHTML = "Por favor, insira apenas números nas notas ❌";
+        document.getElementById('btn-limpar').style.display = "inline-block";
         estiloErro();
         return;
     }
     // VERIFICA SE AS NOTAS SÃO VÁLIDAS (ENTRE 0 E 10)
     if (n1 < 0 || n1 > 10 || n2 < 0 || n2 > 10 || n3 < 0 || n3 > 10 || n4 < 0 || n4 > 10 || n5 < 0 || n5 > 10) {
         resultado.innerHTML = "Por favor, insira notas válidas entre 0 e 10 ❌";
+        document.getElementById('btn-limpar').style.display = "inline-block";
         estiloErro();
         return;
     }
@@ -84,6 +87,8 @@ function calcular() {
     }
      // A caixinha aparece no resultado
         document.querySelector('.container-resultado').style.display = 'block';
+     // mostra o botão de limpar   
+         document.getElementById('btn-limpar').style.display = "inline-block";
      // Salva o resultado no localStorage
     localStorage.setItem("ultimaMediaDisciplinaSalva", resultado.innerHTML);
 }
@@ -153,6 +158,8 @@ function limpar() {
     document.getElementById('nome').focus();
     //esconde a caixinha branca
     document.querySelector('.container-resultado').style.display = 'none';
+    // esconde o botão de limpar
+    document.getElementById('btn-limpar').style.display = "none";
 }
 // 5. FUNÇÃO PARA MODO NOTURNO
 function toggleDarkMode() {
