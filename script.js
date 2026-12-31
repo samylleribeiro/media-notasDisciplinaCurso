@@ -3,6 +3,7 @@ let mediaDisciplinaSalva = localStorage.getItem("ultimaMediaDisciplinaSalva");
 if (mediaDisciplinaSalva) {
     document.getElementById("resultado").innerHTML = mediaDisciplinaSalva;
     document.querySelector('.container-resultado').style.display = 'block';
+    document.getElementById('btn-limpar').style.display ="inline-block";
     
     // salva de acordo com o resultado (aprovado,prova final ou reprovado)
     let texto = mediaDisciplinaSalva.toLowerCase();
